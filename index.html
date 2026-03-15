@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shape Slicer | 3D Geometric Slicing</title>
+    <meta name="description" content="An interactive 3D tool to slice geometric shapes with a plane at any angle.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <canvas id="canvas"></canvas>
+        
+        <header>
+            <h1>Shape Slicer</h1>
+            <p>Interactive 3D Geometry Laboratory</p>
+        </header>
+
+        <div class="ui-container left">
+            <div class="panel glass">
+                <h2>Select Shape</h2>
+                <div class="shape-grid">
+                    <button class="shape-btn active" data-shape="cube">Cube</button>
+                    <button class="shape-btn" data-shape="sphere">Sphere</button>
+                    <button class="shape-btn" data-shape="pyramid">Pyramid</button>
+                    <button class="shape-btn" data-shape="cone">Cone</button>
+                    <button class="shape-btn" data-shape="cylinder">Cylinder</button>
+                    <button class="shape-btn" data-shape="hexPrism">Hex Prism</button>
+                    <button class="shape-btn" data-shape="tetrahedron">Tetrahedron</button>
+                    <button class="shape-btn" data-shape="triPrism">Tri Prism</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui-container right">
+            <div class="panel glass">
+                <h2>Slice Controls</h2>
+                <div class="control-group">
+                    <label>Rotation X: <span id="rotXVal">0</span>°</label>
+                    <input type="range" id="rotX" min="0" max="360" value="0">
+                </div>
+                <div class="control-group">
+                    <label>Rotation Y: <span id="rotYVal">0</span>°</label>
+                    <input type="range" id="rotY" min="0" max="360" value="0">
+                </div>
+                <div class="control-group">
+                    <label>Position: <span id="posVal">0.0</span></label>
+                    <input type="range" id="posX" min="-2" max="2" step="0.1" value="0">
+                </div>
+                <div class="control-group toggle">
+                    <label for="showPlane">Show Cutting Plane</label>
+                    <input type="checkbox" id="showPlane" checked>
+                </div>
+                <div class="actions">
+                    <button id="generateBtn" class="action-btn primary">Generate Slice</button>
+                    <button id="resetBtn" class="action-btn secondary">Reset Shape</button>
+                </div>
+            </div>
+
+            <div class="panel glass info">
+                <h2>Cross Section View</h2>
+                <p id="statusRow">Adjust the plane and click <b>Generate</b> to see the cut.</p>
+                <div id="stats">
+                    <!-- Dynamic info could go here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            Drag to Rotate • Scroll to Zoom • Right-click to Pan
+        </div>
+    </div>
+
+    <!-- Import Map for Three.js and CSG -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "three-mesh-bvh": "https://unpkg.com/three-mesh-bvh@0.7.3/build/index.module.js",
+                "three-bvh-csg": "https://unpkg.com/three-bvh-csg@0.0.16/build/index.module.js"
+            }
+        }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
